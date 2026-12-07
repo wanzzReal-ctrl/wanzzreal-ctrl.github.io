@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WanzzBotStore &ndash; Sewa Bot WhatsApp, Nokos &amp; Bug SyamXRat</title>
+<style>
+:root{--bg:#07070a;--fg:#f5f5f5;--mut:#a8a8b3;--card:#15151a;--card2:#1d1d24;--line:#2d2d36;--acc:#f5f5f5;--accfg:#0a0a0a;--spl:rgba(255,255,255,.08);--kun:#eab308;--sh1:0 14px 30px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4);--sh2:0 6px 16px rgba(0,0,0,.4);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f5f5f5;--fg:#0a0a0a;--mut:#525252;--card:#fff;--card2:#eee;--line:#d4d4d4;--acc:#0a0a0a;--accfg:#f5f5f5;--spl:rgba(0,0,0,.07);color-scheme:light}}
+:root[data-theme="light"]{--bg:#f5f5f5;--fg:#0a0a0a;--mut:#525252;--card:#fff;--card2:#eee;--line:#d4d4d4;--acc:#0a0a0a;--accfg:#f5f5f5;--spl:rgba(0,0,0,.07);color-scheme:light}
+:root[data-theme="dark"]{--bg:#07070a;--fg:#f5f5f5;--mut:#a8a8b3;--card:#15151a;--card2:#1d1d24;--line:#2d2d36;--acc:#f5f5f5;--accfg:#0a0a0a;--spl:rgba(255,255,255,.08);--kun:#eab308;--sh1:0 14px 30px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4);--sh2:0 6px 16px rgba(0,0,0,.4);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 90px}
+h2{font-size:21px;margin:0 0 10px;letter-spacing:-.01em}
+.lead{color:var(--mut);margin:0 0 14px;font-size:14px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--acc);color:var(--accfg);padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--acc);cursor:pointer;font-size:15px;box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(2px) scale(.98);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.btn.o{background:transparent;color:var(--fg);border-color:var(--line)}
+.card{background:var(--card);background-image:linear-gradient(150deg,rgba(255,255,255,.035),transparent 45%);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:var(--sh2)}
+.grid2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+section{padding:18px 0}
+
+/* ---- brand header ---- */
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:16px;perspective:600px}
+.brand .mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,var(--fg),var(--mut));color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:18px;flex:none;box-shadow:var(--sh2);transform-style:preserve-3d;animation:putar3d 7s linear infinite}
+@keyframes putar3d{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+.brand .nm{font-size:21px;font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,var(--fg),var(--mut));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .sub{font-size:11.5px;color:var(--mut);margin-top:-2px}
+
+/* ---- gate (daftar/masuk) ---- */
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;display:grid;place-items:center;padding:18px;
+background-image:radial-gradient(circle at 15% 10%,var(--spl) 0 120px,transparent 121px),radial-gradient(circle at 85% 85%,var(--spl) 0 140px,transparent 141px)}
+#gate .box{width:100%;max-width:380px;text-align:center;animation:naik .5s ease both}
+@keyframes naik{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.logo{width:64px;height:64px;border-radius:18px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:28px;font-weight:900;margin:0 auto 14px;animation:denyut 2.4s ease-in-out infinite}
+@keyframes denyut{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.fld{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:16px;margin-bottom:10px}
+.hint{font-size:12.5px;color:var(--mut);margin:0 0 8px}
+.gmsg{min-height:20px;font-size:13.5px;font-weight:700;margin:0 0 8px}
+.chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:99px;padding:7px 14px;font-size:12.5px;cursor:pointer}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+/* ---- app shell ---- */
+#app{display:none}
+#topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:20;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+#topbar b{font-size:14px}
+#topbar button{background:none;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:5px 10px;font-size:12.5px}
+.tabpane{display:none}
+.tabpane.on{display:block}
+nav#bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 24px rgba(0,0,0,.45)}
+nav#bottomnav button{flex:1;background:none;border:0;color:var(--mut);font-size:11px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav#bottomnav button .ic{font-size:20px}
+nav#bottomnav button.on{color:var(--fg);font-weight:700}
+
+/* ---- beranda widgets ---- */
+.wgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.wcard{background:var(--card);background-image:linear-gradient(150deg,rgba(255,255,255,.035),transparent 45%);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--sh2)}
+.wcard .lbl{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.wcard .big{font-size:25px;font-weight:800;margin:4px 0}
+.battwrap{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.battfill{height:100%;background:var(--fg)}
+.sholat table{width:100%;border-collapse:collapse;font-size:13.5px}
+.sholat td{padding:6px 2px;border-bottom:1px solid var(--line)}
+.sholat td:last-child{text-align:right;font-weight:700}
+.zonewrap{display:flex;gap:8px;margin-bottom:10px}
+.zonewrap .zchip{flex:1;text-align:center;padding:8px 4px;border-radius:10px;border:1px solid var(--line);font-size:12px}
+.zonewrap .zchip b{display:block;font-size:16px}
+.bantuan details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.bantuan summary{cursor:pointer;font-weight:700;font-size:14px}
+.bantuan p{color:var(--mut);margin:8px 0 0;font-size:13.5px}
+
+/* ---- produk carousel ---- */
+.carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin:0 -18px;padding-left:18px;padding-right:18px}
+.pcard{flex:0 0 90%;max-width:360px;scroll-snap-align:start;background:var(--card);background-image:linear-gradient(150deg,rgba(255,255,255,.04),transparent 45%);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh1)}
+.dots{text-align:center;color:var(--mut);font-size:12px;margin-top:-4px}
+
+/* bot whatsapp card */
+.boticon{width:38px;height:38px;border-radius:10px;background:var(--card2);display:grid;place-items:center;font-size:18px;flex:none;box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.06)}
+.bothead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#paketchips,#chips{flex-wrap:wrap}
+#paketchips .chip{background:var(--card2)}
+#paketchips .chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.swrow{display:flex;justify-content:space-between;align-items:center;padding:14px 2px}
+.sw{position:relative;width:44px;height:26px;border-radius:99px;background:var(--line);border:1px solid var(--line);cursor:pointer;flex:none}
+.sw.on{background:var(--fg)}
+.sw .dot{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--bg);transition:left .2s}
+.sw.on .dot{left:20px}
+.detailpanel{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;overflow:auto;padding:0 18px calc(24px + env(safe-area-inset-bottom,0px))}
+.detailpanel.on{display:block}
+.dpTop{position:sticky;top:0;display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 0 14px;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;margin:0 -18px;padding-left:18px;padding-right:18px}
+.dpBack{background:none;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:7px 12px;font-size:13px}
+.dpBody{padding-top:14px}
+.chatwrap{display:flex;flex-direction:column;height:60vh;min-height:280px}
+.chatmsgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px}
+.bubble{max-width:82%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13.5px}
+.bubble.me{align-self:flex-end;background:var(--fg);color:var(--bg)}
+.bubble b{display:block;font-size:11px;color:var(--mut);margin-bottom:2px;font-weight:700}
+.bubble.me b{color:rgba(0,0,0,.55)}
+.chatinput{display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--line);margin-top:8px}
+.chatinput .fld{margin-bottom:0}
+.akunrow{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
+.akunrow:last-child{border-bottom:0}
+.kontak{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:4px}
+.kontak .btn{text-align:center}
+.peringatan{background:var(--card);border:1px dashed var(--kun);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--fg);margin-bottom:14px}
+.peringatan b{color:var(--kun)}
+#hasil{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px 10px;background:var(--card2)}
+.kat{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 4px;position:sticky;top:0;background:var(--card2);padding:4px 0}
+.cmdrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.cmdrow:last-child{border-bottom:0}
+.cmdrow b{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;flex:none}
+.cmdrow span{color:var(--mut);text-align:right}
+
+/* nokos card */
+.neghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.neg{background:var(--kun);color:#111;font-weight:800;font-size:10.5px;padding:2px 8px;border-radius:99px}
+.negrow{display:flex;justify-content:space-between;align-items:center;padding:12px 10px;border-radius:12px;margin-bottom:8px;background:var(--card2);background-image:linear-gradient(150deg,rgba(255,255,255,.05),transparent 50%);border:1px solid var(--line);box-shadow:var(--sh2)}
+.negrow.top{border-color:var(--kun)}
+.negrow .left{display:flex;align-items:center;gap:10px}
+.negrow .fl{font-size:24px}
+.negrow .nm{font-weight:700;display:block}
+.negrow .hg{font-weight:900;font-size:16px}
+
+/* ---- bug tab ---- */
+.buglist{list-style:none;padding:0;margin:0}
+.buglist li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.buglist li b{font-weight:800}
+.warn{background:var(--card);border:1px dashed var(--kun);border-radius:12px;padding:14px;color:var(--fg);font-size:13.5px;margin-top:12px}
+.warn b{color:var(--kun)}
+
+/* ---- profil ---- */
+.plist{list-style:none;padding:0;margin:0}
+.plist li{border-bottom:1px solid var(--line)}
+.plist button{width:100%;text-align:left;background:none;border:0;color:var(--fg);padding:14px 2px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.plist button span.a{color:var(--mut);font-size:13px}
+.plist .info{display:flex;justify-content:space-between;padding:14px 2px;font-size:15px}
+.role{display:inline-block;background:var(--fg);color:var(--bg);font-size:11px;font-weight:800;padding:2px 10px;border-radius:99px}
+.pfhero{position:relative;overflow:hidden;text-align:center;border-radius:16px;border:1px solid var(--line);padding:26px 16px;box-shadow:var(--sh1)}
+.pfhero::before,.pfhero::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;filter:blur(40px);opacity:.35;z-index:0}
+.pfhero::before{background:var(--fg);top:-80px;left:-60px;animation:blob1 9s ease-in-out infinite}
+.pfhero::after{background:var(--mut);bottom:-90px;right:-60px;animation:blob2 11s ease-in-out infinite}
+@keyframes blob1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
+@keyframes blob2{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,-25px)}}
+.pfhero>*{position:relative;z-index:1}
+.pfAvatar{width:64px;height:64px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:26px;font-weight:900;margin:0 auto 10px;box-shadow:0 10px 20px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.3)}
+
+/* ---- sheet pilih chat ---- */
+#pilih{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+#pilih.on{display:flex}
+.sheet{width:100%;max-width:440px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto}
+.sheet .btn{display:block;width:100%;text-align:center;margin-bottom:10px}
+.msg{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px;font-size:13px;color:var(--mut);margin:0 0 10px;word-break:break-word}
+#mus{position:fixed;right:14px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:35;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:18px}
+</style>
+</head>
+<body>
+
+<div id="gate"><div class="box">
+  <div class="logo">W</div>
+  <span class="tag">WanzzBotStore</span>
+  <h2 style="margin:12px 0 2px">Sewa bot, nokos, bug SyamXRat &mdash; semua menu ada di sini</h2>
+  <p class="lead">Daftarkan akun anda sebelum masuk.</p>
+  <div class="card" style="text-align:left">
+    <div class="tabs"><button class="chip on" id="tD">Daftar</button><button class="chip" id="tM">Masuk</button></div>
+    <input class="fld" id="gu" placeholder="Username (contoh: wanzz)" autocomplete="username" autocapitalize="none">
+    <input class="fld" id="gp" type="password" placeholder="Sandi (contoh: 123456)" autocomplete="current-password">
+    <p class="hint">Sandi minimal 6 karakter.</p>
+    <p id="gmsg" class="gmsg"></p>
+    <button class="btn" id="gb" style="width:100%">Daftar</button>
+  </div>
+</div></div>
+
+<button id="mus" title="Musik" aria-label="Musik">&#128263;</button>
+<div id="pilih"><div class="sheet"><h3 id="pk" style="margin:0 0 4px"></h3><p class="lead" style="margin:0 0 8px;font-size:14px">Pilih mau chat lewat mana:</p><div class="peringatan" style="margin-bottom:12px"><b>Peringatan:</b> kalau admin tidak langsung menjawab, tolong ditunggu. Admin membalas satu per satu. Jangan sampai spam!</div><a class="btn" id="pWA" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn o" id="pTG" href="https://t.me/+6287767602044" target="_blank" rel="noopener">Telegram</a><a class="btn o" id="pTT" href="https://www.tiktok.com/@wanzzreal8" target="_blank" rel="noopener">TikTok</a><p class="hint">Untuk Telegram dan TikTok, tempel pesan ini di chat:</p><p class="msg" id="pmsg"></p><button class="btn o" id="psalin">Salin pesan</button><button class="chip" id="ptutup" style="width:100%">Tutup</button></div></div>
+
+<div id="panelBot" class="detailpanel"><div class="dpTop"><button class="dpBack" data-close="panelBot">&larr; Kembali</button><b>Bot WhatsApp</b></div><div class="dpBody">
+  <div id="paketchips" class="tabs"></div>
+  <div id="chips" class="tabs"></div>
+  <div id="hasil"></div>
+  <p style="text-align:center;margin-top:12px"><button class="btn" data-order="Tanya dulu" style="width:100%">Pesan Bot WhatsApp</button></p>
+</div></div>
+<div id="panelNokos" class="detailpanel"><div class="dpTop"><button class="dpBack" data-close="panelNokos">&larr; Kembali</button><b>Nokos</b></div><div class="dpBody">
+  <div class="negrow top"><div class="left"><span class="fl">&#127470;&#127465;</span><div><span class="nm">Indonesia</span><span class="neg">TERLARIS</span></div></div><div class="hg">Rp5.000</div></div>
+  <div class="negrow"><div class="left"><span class="fl">&#127482;&#127480;</span><span class="nm">USA</span></div><div class="hg">Rp6.000</div></div>
+  <div class="negrow"><div class="left"><span class="fl">&#127474;&#127486;</span><span class="nm">Malaysia</span></div><div class="hg">Rp7.000</div></div>
+  <div class="negrow"><div class="left"><span class="fl">&#127477;&#127469;</span><span class="nm">Philipina</span></div><div class="hg">Rp10.000</div></div>
+  <p style="text-align:center;margin-top:8px"><button class="btn" data-order="Nokos" style="width:100%">Pesan Nokos</button></p>
+</div></div>
+<div id="app">
+<div id="topbar"><b>WanzzBotStore</b><span id="bar"></span></div>
+<div class="wrap">
+
+<!-- ===== BERANDA ===== -->
+<section id="tab-beranda" class="tabpane on">
+  <div class="brand"><div class="mark">W</div><div><div class="nm">WanzzBotStore</div><div class="sub">Sewa Bot WhatsApp &middot; Nokos &middot; Bug SyamXRat</div></div></div>
+
+  <div class="peringatan"><b>Peringatan untuk semua akun terdaftar:</b> Kalau admin tidak langsung menjawab, tolong ditunggu. Admin akan membalas kalian satu per satu. Jangan sampai spam!</div>
+
+  <div class="wgrid">
+    <div class="wcard"><div class="lbl">Baterai HP</div><div class="big" id="wbatt">&ndash;</div><div class="battwrap"><div class="battfill" id="wbattfill" style="width:0%"></div></div></div>
+    <div class="wcard"><div class="lbl">Jam Jakarta (WIB)</div><div class="big" id="wjam">00:00</div><div class="lead" style="margin:0" id="wtgl"></div></div>
+    <div class="wcard"><div class="lbl">Cuaca Jakarta</div><div class="big">28&deg;C</div><div class="lead" style="margin:0">Berawan, malam ini kemungkinan hujan 35%</div></div>
+  </div>
+
+  <h2 style="margin-top:20px">Jam di 3 Zona Waktu</h2>
+  <div class="zonewrap"><div class="zchip">WIB<b id="zwib">-</b></div><div class="zchip">WITA<b id="zwita">-</b></div><div class="zchip">WIT<b id="zwit">-</b></div></div>
+
+  <h2>Jadwal Sholat Jakarta Hari Ini</h2>
+  <div class="card sholat"><table>
+    <tr><td>Subuh</td><td>04:07 WIB &middot; 05:07 WITA &middot; 06:07 WIT</td></tr>
+    <tr><td>Dzuhur</td><td>11:47 WIB &middot; 12:47 WITA &middot; 13:47 WIT</td></tr>
+    <tr><td>Ashar</td><td>15:12 WIB &middot; 16:12 WITA &middot; 17:12 WIT</td></tr>
+    <tr><td>Maghrib</td><td>18:01 WIB &middot; 19:01 WITA &middot; 20:01 WIT</td></tr>
+    <tr><td>Isya</td><td>19:16 WIB &middot; 20:16 WITA &middot; 21:16 WIT</td></tr>
+  </table><p class="hint" style="margin-top:8px">Jadwal hari ini berdasarkan Kemenag untuk wilayah Jakarta. Cek ulang di aplikasi resmi untuk ketepatan penuh.</p></div>
+
+  <h2>Bantuan Cara Pakai Website</h2>
+  <div class="bantuan">
+    <details><summary>Cara daftar &amp; masuk akun</summary><p>Isi username dan sandi minimal 6 karakter di layar awal. Kalau sudah punya akun, pindah ke tab Masuk.</p></details>
+    <details><summary>Cara lihat fitur &amp; sewa bot</summary><p>Buka tab Produk, geser kartu ke Bot WhatsApp, cari atau filter fitur per paket, lalu tekan Pesan.</p></details>
+    <details><summary>Cara order Nokos</summary><p>Buka tab Produk, geser ke kartu Nokos, pilih negara, lalu tekan Pesan untuk chat admin.</p></details>
+    <details><summary>Cara order Bug SyamXRat</summary><p>Buka tab Bug, pilih durasi, baca aturan DP, lalu tekan Pesan.</p></details>
+    <details><summary>Cara memilih chat admin</summary><p>Setelah tekan Pesan, muncul pilihan WhatsApp, Telegram, atau TikTok. WhatsApp langsung terisi pesannya; Telegram dan TikTok pesannya tersalin otomatis.</p></details>
+    <details><summary>Cara ubah profil</summary><p>Buka tab Profil untuk edit profil, ganti sandi, atau keluar dari akun.</p></details>
+  </div>
+
+  <h2 style="margin-top:20px">Kenapa Pilih WanzzBotStore</h2>
+  <div class="wgrid">
+    <div class="wcard"><div class="lbl">Fitur Bot</div><div class="big">170+</div><div class="lead" style="margin:0">Market, penjaga grup, downloader, AI, dan banyak lagi</div></div>
+    <div class="wcard"><div class="lbl">Pilihan Paket</div><div class="big">3</div><div class="lead" style="margin:0">Harian, mingguan, bulanan, tinggal pilih</div></div>
+    <div class="wcard"><div class="lbl">Produk</div><div class="big">3</div><div class="lead" style="margin:0">Bot WhatsApp, Nokos, Bug SyamXRat</div></div>
+  </div>
+
+  <h2 style="margin-top:20px">Order &amp; Tanya Admin</h2>
+  <p class="lead">Kalau mau order bisa chat ke WhatsApp, TikTok, dan Telegram admin.</p>
+  <div class="kontak">
+    <a class="btn" href="https://api.whatsapp.com/send?phone=6288242905898" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn o" href="https://www.tiktok.com/@wanzzreal8" target="_blank" rel="noopener">TikTok @wanzzreal8</a>
+    <a class="btn o" href="https://t.me/+6287767602044" target="_blank" rel="noopener">Telegram</a>
+  </div>
+</section>
+
+<!-- ===== PRODUK ===== -->
+<section id="tab-produk" class="tabpane">
+  <h2>Produk</h2>
+  <p class="lead">Geser kartu ke kanan atau kiri untuk lihat produk lain.</p>
+  <div class="carousel" id="carouselProduk">
+    <div class="pcard" style="text-align:center">
+      <div class="boticon" style="margin:0 auto 10px">&#129302;</div>
+      <h3 style="margin:0 0 4px">Bot WhatsApp</h3>
+      <p class="lead"><span id="jmlfitur"></span> fitur: market, penjaga grup, downloader, AI, dan banyak lagi.</p>
+      <div class="negrow" style="margin-bottom:6px"><div class="left"><span class="nm">Harian</span></div><div class="hg">Rp3.000</div></div>
+      <div class="negrow" style="margin-bottom:6px"><div class="left"><span class="nm">Mingguan</span></div><div class="hg">Rp8.000</div></div>
+      <div class="negrow top" style="margin-bottom:10px"><div class="left"><span class="nm">Bulanan</span><span class="neg">SEMUA FITUR</span></div><div class="hg">Rp12.000</div></div>
+      <button class="btn" id="bukaBot" style="width:100%">Lihat Fitur &amp; Harga</button>
+    </div>
+    <div class="pcard" style="text-align:center">
+      <div class="boticon" style="margin:0 auto 10px">&#128241;</div>
+      <h3 style="margin:0 0 4px">Nokos</h3>
+      <p class="lead">Nomor kosong 4 negara, mulai Rp5.000</p>
+      <button class="btn" id="bukaNokos" style="width:100%">Lihat Harga Nokos</button>
+    </div>
+    <div class="pcard" style="display:flex;flex-direction:column;justify-content:center;text-align:center">
+      <div class="boticon" style="margin:0 auto 10px">&#128274;</div>
+      <h3 style="margin:0 0 6px">Bug SyamXRat</h3>
+      <p class="lead">Lihat daftar harga dan aturan DP di tab Bug.</p>
+      <button class="btn o" id="keBug">Buka Tab Bug</button>
+    </div>
+  </div>
+  <p class="dots">&larr; geser &rarr;</p>
+</section>
+
+<!-- ===== BUG ===== -->
+<section id="tab-bug" class="tabpane">
+  <h2>APK Bug SyamXRat</h2>
+  <div class="card">
+    <p style="text-align:center;font-weight:800;letter-spacing:.03em">&gt;&gt;LIST HARIAN &amp; HARGA&lt;&lt;</p>
+    <ul class="buglist">
+      <li><span>3 Hari</span><b>Rp6.000</b></li>
+      <li><span>Seminggu</span><b>Rp10.000</b></li>
+      <li><span>Sebulan</span><b>Rp20.000</b></li>
+      <li><span>Permanen</span><b>Rp40.000</b></li>
+    </ul>
+    <div class="warn"><b>PERATURAN DP APK SyamXRat:</b> Bayar harus 50% dulu, APK langsung diberikan.</div>
+    <p style="text-align:center;margin-top:14px"><button class="btn" data-order="Bug SyamXRat" style="width:100%">Pesan Bug SyamXRat</button></p>
+  </div>
+</section>
+
+<!-- ===== CHAT GLOBAL ===== -->
+<section id="tab-chat" class="tabpane">
+  <h2>Chat Global</h2>
+  <p class="lead">Ngobrol dengan sesama pengunjung WanzzBotStore.</p>
+  <div class="peringatan"><b>Peringatan untuk semua akun terdaftar:</b> Kalau admin tidak langsung menjawab, tolong ditunggu. Admin akan membalas kalian satu per satu. Jangan sampai spam!</div>
+  <div class="card" id="chatBelumSiap">Memuat chat...</div>
+  <div class="card chatwrap" id="chatArea" style="display:none">
+    <div class="chatmsgs" id="chatMsgs"></div>
+    <div class="chatinput"><input class="fld" id="chatInput" placeholder="Tulis pesan..." maxlength="300"><button class="btn" id="chatSend">Kirim</button></div>
+  </div>
+</section>
+
+<!-- ===== PROFIL ===== -->
+<section id="tab-profil" class="tabpane">
+  <h2>Profil</h2>
+  <div class="pfhero">
+    <div class="pfAvatar" id="pfAvatar"></div>
+    <h3 style="margin:0 0 4px" id="pfUser"></h3>
+    <span class="role">Member</span>
+    <p class="lead" style="margin:10px 0 0" id="pfJoin"></p>
+  </div>
+  <ul class="plist" style="margin-top:14px">
+    <li><button id="btnEditProfil">Edit Profil <span class="a">&rsaquo;</span></button></li>
+    <li><button id="btnGantiSandi">Ganti Password <span class="a">&rsaquo;</span></button></li>
+    <li><div class="swrow"><span>Musik Latar</span><button class="sw" id="swMusik"><span class="dot"></span></button></div></li>
+    <li><div class="swrow"><span>Tema Gelap</span><button class="sw on" id="swTema"><span class="dot"></span></button></div></li>
+    <li><div class="info"><span>Role</span><span class="role">Member</span></div></li>
+    <li><button id="btnLogout">Keluar dari Akun <span class="a">&rsaquo;</span></button></li>
+  </ul>
+  <div class="card" id="pfForm" style="display:none;margin-top:12px"></div>
+  <h2 style="margin-top:20px">Akun Terdaftar</h2>
+  <div class="card">
+    <p class="lead" id="akunStatus" style="margin-bottom:6px">Memuat daftar akun...</p>
+    <div id="akunList"></div>
+  </div>
+</section>
+
+</div>
+<nav id="bottomnav">
+  <button data-tab="beranda" class="on"><span class="ic">&#127968;</span>Beranda</button>
+  <button data-tab="produk"><span class="ic">&#128230;</span>Produk</button>
+  <button data-tab="bug"><span class="ic">&#128274;</span>Bug</button>
+  <button data-tab="chat"><span class="ic">&#128172;</span>Chat</button>
+  <button data-tab="profil"><span class="ic">&#128100;</span>Profil</button>
+</nav>
+</div>
+
+<script>
+var WA_NUMBER = "6288242905898";
+
+/* ---------- Katalog fitur bot (lengkap, 170+) ---------- */
+var DATA = {
+'Market & Transaksi':'market:Menu market|list:List fee MC|feemc:Tabel fee & rules|donety:Ucapan terima kasih|bayar:Info pembayaran|transaksi:Catat transaksi|riwayat:Riwayat transaksi|testi:Link testimoni|harga:Daftar harga|order:Form order|rekber:Rules rekber|cekstatus:Cek status order|hitungfee:Hitung fee MC otomatis|cekrobux:Hitung harga Robux|katalog:Katalog produk|promo:Info promo|stok:Cek stok|invoice:Buat invoice|nota:Cetak nota|daftarmm:Daftar middleman|cekmc:Cek MC resmi|rekapharian:Rekap transaksi harian|tagihan:Pengingat tagihan|blacklist:Cek daftar penipu|laporpenipu:Lapor penipu',
+'Penjaga Grup':'kick:Keluarkan member|add:Tambah member|promote:Jadikan admin|demote:Cabut admin|antilink:Anti link, warning 3x|antispam:Anti spam|antitoxic:Anti kata kasar|welcome:Sambutan member baru|goodbye:Pesan member keluar|tagall:Tag semua member|hidetag:Tag tanpa tampil|linkgrup:Ambil link grup|resetlink:Reset link grup|setnamagrup:Ganti nama grup|setdeskgrup:Ganti deskripsi|buka:Buka chat grup|tutup:Tutup chat grup|listadmin:Daftar admin|warn:Beri peringatan|resetwarn:Hapus peringatan|rules:Lihat aturan grup|infogrup:Info grup|setrules:Atur aturan grup|setwelcome:Atur teks welcome|setgoodbye:Atur teks keluar|listwarn:Daftar peringatan|tagadmin:Tag semua admin|antibot:Blok bot lain|antifoto:Anti kirim foto|antivideo:Anti kirim video|antistiker:Anti stiker|antitagall:Anti tag semua|antidelete:Tampilkan pesan dihapus|mute:Bisukan member|unmute:Buka bisu member',
+'Kontak & Push':'pushkontak:Push ke kontak|pushgrup:Push ke member grup|jpm:Broadcast ke grup|broadcast:Broadcast pesan|savekontak:Simpan kontak grup|listkontak:Daftar kontak|jadwalpesan:Jadwal kirim pesan|cekmember:Cek jumlah member',
+'Downloader':'tiktok:Video TikTok tanpa WM|tiktokmp3:Audio TikTok|ig:Reels & foto IG|fb:Video Facebook|yt:Video YouTube|ytmp3:YouTube ke MP3|ytmp4:YouTube ke MP4|play:Cari & putar lagu|spotify:Lagu Spotify|twitter:Video Twitter/X|pinterest:Gambar Pinterest|mediafire:File Mediafire|gdrive:File Google Drive|ytsearch:Cari video YouTube|gimage:Cari gambar Google|ttslide:Slide TikTok|igstory:Story IG|terabox:File Terabox|mega:File Mega|apk:Download APK',
+'Sticker & Gambar':'sticker:Gambar jadi stiker|stickergif:Video jadi stiker|toimg:Stiker jadi gambar|tovideo:Stiker gif jadi video|smeme:Stiker meme|removebg:Hapus background|hd:Jernihkan foto|tourl:Gambar jadi link|tomp3:Video jadi MP3|upscale:Perbesar gambar',
+'Tools':'qr:Buat QR code|scanqr:Baca QR code|ssweb:Screenshot website|shortlink:Pendekkan link|translate:Terjemahkan teks|tts:Teks jadi suara|ocr:Ambil teks dari foto|cuaca:Cek cuaca|kalkulator:Hitung cepat|cekresi:Lacak resi paket|kurs:Kurs mata uang|jadwalsholat:Jadwal sholat|kodepos:Cari kode pos|ping:Cek ping internet|umur:Hitung umur|cekgempa:Info gempa terbaru|pass:Generator sandi|konversi:Konversi satuan|kbbi:Arti kata KBBI|wiki:Cari Wikipedia|reminder:Pengingat|catat:Catatan pribadi|cekongkir:Cek ongkir|topdf:Gambar jadi PDF|compress:Kompres gambar',
+'AI':'ai:Tanya AI|gpt:Chat GPT|gemini:Chat Gemini|imagine:Buat gambar AI|rangkum:Ringkas teks panjang|perbaikiteks:Rapikan tulisan|caption:Caption jualan|kodeai:Tulis kode AI|artikel:Buat artikel|ide:Ide konten|judul:Ide judul|balas:Saran balasan chat',
+'Ekonomi & Level':'daftar:Daftar akun bot|profil:Lihat profil|saldo:Cek saldo|daily:Bonus harian|transfer:Kirim koin',
+'Pengaturan & API':'apikey:Info API key|buatapikey:Buat API key|cekapikey:Cek sisa API key|setprefix:Ubah awalan|mode:Mode publik/self|listuser:Daftar pengguna|banned:Blokir pengguna|unban:Buka blokir|restart:Mulai ulang bot|backup:Cadangkan data|info:Info bot|menu:Daftar menu|owner:Kontak owner|runtime:Lama bot aktif|cekexpired:Cek masa sewa|perpanjang:Info perpanjang|bug:Lapor bug|saran:Kirim saran|speed:Kecepatan bot|request:Request fitur|stats:Statistik bot|sewalist:Daftar sewa aktif|anticall:Tolak telepon|block:Blokir nomor|unblock:Buka blokir nomor|join:Masuk grup lewat link|leave:Keluarkan bot dari grup|addowner:Tambah owner|delowner:Hapus owner|setbio:Ubah bio bot|setnamabot:Ubah nama bot|update:Perbarui bot'
+};
+var T1 = 'menu ping info owner runtime market list feemc donety bayar testi harga order rekber cekstatus sticker toimg tiktok qr kalkulator cuaca translate daftar profil saldo daily tagall linkgrup antilink welcome hitungfee cekrobux katalog promo rules infogrup umur cekgempa cekexpired perpanjang bug saran speed'.split(' ');
+var T2 = T1.concat('stok invoice nota daftarmm cekmc setrules setwelcome setgoodbye listwarn tagadmin ytsearch gimage tourl tomp3 pass konversi kbbi wiki reminder catat request stats kick add promote demote antispam hidetag buka tutup listadmin warn resetwarn goodbye transaksi riwayat stickergif tovideo ig fb ytmp3 play shortlink tts cekresi kurs jadwalsholat'.split(' '));
+var ALL = [], CATS = Object.keys(DATA), aktif = 'Semua', paket = 3;
+var NAMA = {1:'Harian',2:'Mingguan',3:'Bulanan'};
+CATS.forEach(function(k){ DATA[k].split('|').forEach(function(s){ var p = s.split(':'); ALL.push({k:k,c:p[0],d:p[1],t:T1.indexOf(p[0])>-1?1:(T2.indexOf(p[0])>-1?2:3)}); }); });
+var N = {1:0,2:0,3:ALL.length}; ALL.forEach(function(x){ if(x.t===1)N[1]++; if(x.t<=2)N[2]++; });
+document.addEventListener('DOMContentLoaded', function(){ var e=document.getElementById('jmlfitur'); if(e) e.textContent = ALL.length + '+'; });
+function render(){
+  var box = document.getElementById('hasil'); box.textContent = '';
+  CATS.forEach(function(k){
+    if(aktif !== 'Semua' && aktif !== k) return;
+    var list = ALL.filter(function(x){ return x.k === k && x.t <= paket && (!window._q || x.c.indexOf(window._q)>-1 || x.d.toLowerCase().indexOf(window._q)>-1); });
+    if(!list.length) return;
+    var h = document.createElement('div'); h.className = 'kat'; h.textContent = k + ' (' + list.length + ')'; box.appendChild(h);
+    list.forEach(function(x){ var c = document.createElement('div'); c.className = 'cmdrow'; var b = document.createElement('b'); b.textContent = '.'+x.c; var s = document.createElement('span'); s.textContent = x.d; c.appendChild(b); c.appendChild(s); box.appendChild(c); });
+  });
+  if(!box.children.length){ box.innerHTML = '<p class="lead" style="margin:10px 0">Tidak ada fitur yang cocok.</p>'; }
+}
+function pchips(){ var w = document.getElementById('paketchips'); w.textContent = '';
+  [[1,'Harian ('+N[1]+')'],[2,'Mingguan ('+N[2]+')'],[3,'Bulanan ('+N[3]+')']].forEach(function(o){
+    var b = document.createElement('button'); b.className = 'chip'+(o[0]===paket?' on':''); b.textContent = o[1];
+    b.onclick = function(){ paket = o[0]; pchips(); render(); }; w.appendChild(b); }); }
+function chips(){ var w = document.getElementById('chips'); w.textContent = '';
+  ['Semua'].concat(CATS).forEach(function(k){
+    var b = document.createElement('button'); b.className = 'chip'+(k===aktif?' on':''); b.textContent = k;
+    b.onclick = function(){ aktif = k; chips(); render(); }; w.appendChild(b); }); }
+document.getElementById('jmlfitur').textContent = ALL.length + '+';
+pchips(); chips(); render();
+
+/* ---------- Tab switching ---------- */
+document.querySelectorAll('#bottomnav button').forEach(function(b){ b.onclick = function(){ gantiTab(b.getAttribute('data-tab')); }; });
+function gantiTab(nama){
+  document.querySelectorAll('.tabpane').forEach(function(s){ s.classList.toggle('on', s.id === 'tab-'+nama); });
+  document.querySelectorAll('#bottomnav button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === nama); });
+  window.scrollTo(0,0);
+}
+document.getElementById('keBug').onclick = function(){ gantiTab('bug'); };
+
+/* ---------- Chat Global & Akun Terdaftar (perlu sedang masuk ke akun Claude) ---------- */
+var _db = null, _dbTried = false, _chatOn = false;
+async function ensureDb(){
+  if(_dbTried) return _db;
+  _dbTried = true;
+  try{ if(window.claude && window.claude.use){ _db = await window.claude.use('db'); } }catch(e){ _db = null; }
+  return _db;
+}
+function waktuSingkat(ts){ try{ return new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit'}).format(new Date(ts)); }catch(e){ return ''; } }
+
+async function daftarKeAkunGlobal(u){
+  var db = await ensureDb(); if(!db) return;
+  try{
+    var meta = getMeta(); var joined = (meta[u] && meta[u].joined) || Date.now();
+    await db.doc('users/' + u).set({ role: 'Member', joined: joined });
+  }catch(e){ /* diam, tidak kritis */ }
+}
+
+async function pasangChat(){
+  var belum = document.getElementById('chatBelumSiap'), area = document.getElementById('chatArea');
+  var db = await ensureDb();
+  if(!db){ belum.textContent = 'Chat global baru bisa dipakai kalau kamu sedang masuk ke akun Claude saat membuka halaman ini.'; return; }
+  if(_chatOn) return; _chatOn = true;
+  belum.style.display = 'none'; area.style.display = 'flex';
+  var box = document.getElementById('chatMsgs');
+  db.collection('chat').orderBy('ts', 'asc').limit(100).onSnapshot(function(snap){
+    box.textContent = '';
+    snap.docs.forEach(function(doc){
+      var d = doc.data() || {};
+      var b = document.createElement('div'); b.className = 'bubble' + (d.user === USER ? ' me' : '');
+      var nm = document.createElement('b'); nm.textContent = (d.user || 'Anon') + ' \u00b7 ' + waktuSingkat(d.ts);
+      var tx = document.createElement('div'); tx.textContent = d.text || '';
+      b.appendChild(nm); b.appendChild(tx); box.appendChild(b);
+    });
+    box.scrollTop = box.scrollHeight;
+  }, function(){ belum.style.display = 'block'; belum.textContent = 'Chat global tidak bisa dimuat.'; area.style.display = 'none'; _chatOn = false; });
+}
+document.getElementById('chatSend').onclick = async function(){
+  var inp = document.getElementById('chatInput'), t = inp.value.trim();
+  if(!t) return;
+  var db = await ensureDb(); if(!db) return;
+  try{ await db.collection('chat').add({ user: USER || 'Anon', text: t.slice(0,300), ts: Date.now() }); inp.value = ''; }catch(e){}
+};
+document.getElementById('chatInput').addEventListener('keydown', function(e){ if(e.key === 'Enter') document.getElementById('chatSend').click(); });
+
+async function pasangAkunList(){
+  var st = document.getElementById('akunStatus'), list = document.getElementById('akunList');
+  var db = await ensureDb();
+  if(!db){ st.textContent = 'Daftar akun global baru bisa dilihat kalau kamu sedang masuk ke akun Claude.'; return; }
+  try{
+    var snap = await db.collection('users').orderBy('joined', 'desc').limit(200).get();
+    list.textContent = '';
+    if(!snap.docs.length){ st.textContent = 'Belum ada akun yang tercatat.'; return; }
+    st.textContent = '';
+    snap.docs.forEach(function(doc){
+      var d = doc.data() || {};
+      var row = document.createElement('div'); row.className = 'akunrow';
+      var left = document.createElement('span'); left.textContent = doc.id;
+      var right = document.createElement('span'); right.textContent = waktuSingkat(d.joined);
+      row.appendChild(left); row.appendChild(right); list.appendChild(row);
+    });
+  }catch(e){ st.textContent = 'Gagal memuat daftar akun.'; }
+}
+document.querySelector('[data-tab="chat"]').addEventListener('click', pasangChat);
+function bukaPanel(id){ document.getElementById(id).classList.add('on'); document.body.style.overflow = 'hidden'; }
+function tutupPanel(id){ document.getElementById(id).classList.remove('on'); document.body.style.overflow = ''; }
+document.getElementById('bukaBot').onclick = function(){ bukaPanel('panelBot'); };
+document.getElementById('bukaNokos').onclick = function(){ bukaPanel('panelNokos'); };
+document.querySelectorAll('.dpBack').forEach(function(b){ b.onclick = function(){ tutupPanel(b.getAttribute('data-close')); }; });
+
+/* Tema gelap/terang, tersimpan di browser ini */
+(function(){ var t=null; try{ t = localStorage.getItem('wb_theme'); }catch(e){} if(t === 'light' || t === 'dark'){ document.documentElement.setAttribute('data-theme', t); } })();
+document.getElementById('swTema').classList.toggle('on', document.documentElement.getAttribute('data-theme') !== 'light');
+document.getElementById('swTema').onclick = function(){
+  var skrgGelap = document.documentElement.getAttribute('data-theme') !== 'light';
+  var baru = skrgGelap ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', baru);
+  this.classList.toggle('on', baru === 'dark');
+  try{ localStorage.setItem('wb_theme', baru); }catch(e){}
+};
+document.getElementById('swMusik').onclick = function(){ musik(!playing); };
+
+/* ---------- Beranda: baterai, jam, zona waktu ---------- */
+function pasangBaterai(){
+  if(navigator.getBattery){
+    navigator.getBattery().then(function(b){
+      function upd(){ var p = Math.round(b.level*100); document.getElementById('wbatt').textContent = p + '%' + (b.charging?' (mengisi)':''); document.getElementById('wbattfill').style.width = p + '%'; }
+      upd(); b.addEventListener('levelchange', upd); b.addEventListener('chargingchange', upd);
+    });
+  } else { document.getElementById('wbatt').textContent = 'Tidak didukung browser'; }
+}
+function pasangJam(){
+  function upd(){
+    var now = new Date();
+    var wib = new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'}).format(now);
+    var wita = new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Makassar'}).format(now);
+    var wit = new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jayapura'}).format(now);
+    var tgl = new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'}).format(now);
+    document.getElementById('wjam').textContent = wib; document.getElementById('wtgl').textContent = tgl;
+    document.getElementById('zwib').textContent = wib; document.getElementById('zwita').textContent = wita; document.getElementById('zwit').textContent = wit;
+  }
+  upd(); setInterval(upd, 1000);
+}
+pasangBaterai(); pasangJam();
+
+/* ---------- Sheet pilih chat (WA/TG/TT) ---------- */
+var teksPesan = '';
+function salin(){ try{ navigator.clipboard.writeText(teksPesan); return true; }catch(e){ return false; } }
+function bukaPilih(paketNama){
+  var tanya = paketNama === 'Tanya dulu', u = USER ? ' (username: ' + USER + ')' : '';
+  teksPesan = tanya ? 'Halo admin Wanzz, saya mau tanya soal WanzzBot' + u : 'Halo admin Wanzz, saya mau order: ' + paketNama + u;
+  document.getElementById('pk').textContent = tanya ? 'Tanya admin' : 'Pesan ' + paketNama;
+  document.getElementById('pmsg').textContent = teksPesan;
+  document.getElementById('pWA').href = 'https://api.whatsapp.com/send?phone=' + WA_NUMBER + '&text=' + encodeURIComponent(teksPesan);
+  document.getElementById('psalin').textContent = 'Salin pesan';
+  document.getElementById('pilih').classList.add('on');
+}
+document.addEventListener('click', function(e){
+  var a = e.target.closest ? e.target.closest('[data-order]') : null;
+  if(a){ e.preventDefault(); bukaPilih(a.getAttribute('data-order')); }
+});
+document.getElementById('ptutup').onclick = function(){ document.getElementById('pilih').classList.remove('on'); };
+document.getElementById('pilih').addEventListener('click', function(e){ if(e.target.id === 'pilih') this.classList.remove('on'); });
+document.getElementById('psalin').onclick = function(){ this.textContent = salin() ? 'Tersalin' : 'Tahan teks pesan untuk menyalin'; };
+['pTG','pTT'].forEach(function(id){ document.getElementById(id).addEventListener('click', salin); });
+
+/* ---------- Musik latar (dibuat langsung di browser) ---------- */
+var AC, lp, mg, tmr, playing = false, step = 0, nextT = 0, nbuf;
+var CHORDS = [[220,261.63,329.63],[174.61,220,261.63],[261.63,329.63,392],[196,246.94,293.66]], BASS = [110,87.31,130.81,98];
+function tone(f,t,d,type,v,a){ var o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(v,t+a); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g); g.connect(lp); o.start(t); o.stop(t+d+0.05); }
+function noise(t,type,freq,v,d){ var s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = nbuf; f.type = type; f.frequency.value = freq; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(0.0001,t+d); s.connect(f); f.connect(g); g.connect(mg); s.start(t); s.stop(t+d+0.02); }
+function kick(t){ var o = AC.createOscillator(), g = AC.createGain(); o.frequency.setValueAtTime(130,t); o.frequency.exponentialRampToValueAtTime(45,t+0.3); g.gain.setValueAtTime(0.7,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.35); o.connect(g); g.connect(lp); o.start(t); o.stop(t+0.4); }
+function playStep(s,t){ var bar = Math.floor(s/8) % 4, k = s % 8;
+  if(k === 0){ CHORDS[bar].forEach(function(f){ tone(f,t,3.4,'sawtooth',0.12,0.5); }); tone(BASS[bar]*2,t,1.5,'triangle',0.35,0.03); }
+  if(k === 0 || k === 4 || k === 5) kick(t);
+  if(k % 2 === 0) tone(CHORDS[bar][(k/2) % 3]*2,t,0.55,'triangle',0.16,0.01);
+  if(k === 2 || k === 6) noise(t,'bandpass',1800,0.3,0.16);
+  noise(t,'highpass',7000,k % 2 ? 0.12 : 0.2,0.05); }
+function sched(){ while(nextT < AC.currentTime + 0.25){ playStep(step,nextT); nextT += 60/78/2; step = (step + 1) % 32; } }
+function musik(on){
+  try{
+    if(on){
+      if(!AC){ AC = new (window.AudioContext || window.webkitAudioContext)(); lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600; mg = AC.createGain(); mg.gain.value = 1; var comp = AC.createDynamicsCompressor(); lp.connect(mg); mg.connect(comp); comp.connect(AC.destination); nbuf = AC.createBuffer(1,AC.sampleRate,AC.sampleRate); var d = nbuf.getChannelData(0); for(var i=0;i<d.length;i++) d[i] = Math.random()*2-1; }
+      AC.resume().then(function(){ document.getElementById('mus').textContent = AC.state === 'running' ? '\ud83d\udd0a' : '\ud83d\udd07'; }); nextT = AC.currentTime + 0.1; step = 0; clearInterval(tmr); tmr = setInterval(sched,50); playing = true;
+    } else { clearInterval(tmr); if(AC) AC.suspend(); playing = false; }
+  }catch(e){ playing = false; }
+  document.getElementById('mus').textContent = playing ? '\ud83d\udd0a' : '\ud83d\udd07';
+  var sm = document.getElementById('swMusik'); if(sm) sm.classList.toggle('on', playing);
+}
+document.getElementById('mus').onclick = function(e){ e.stopPropagation(); musik(!playing); };
+document.addEventListener('pointerdown', function(e){ if(!playing && e.target.id !== 'mus') musik(true); }, {once:true});
+
+/* ---------- Akun: daftar, masuk, profil (tersimpan di browser perangkat ini) ---------- */
+var USER = null, mode = 'daftar', memUsers = {};
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function getUsers(){ var r = lsGet('wb_users'), s = {}; try{ s = r ? JSON.parse(r) : {}; }catch(e){} return Object.assign({}, memUsers, s); }
+function getMeta(){ var r = lsGet('wb_meta'); try{ return r ? JSON.parse(r) : {}; }catch(e){ return {}; } }
+function setMeta(m){ lsSet('wb_meta', JSON.stringify(m)); }
+async function hash(u,p){ var d = new TextEncoder().encode(u + ':' + p); var b = await crypto.subtle.digest('SHA-256', d); return Array.from(new Uint8Array(b)).map(function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }
+function gmsg(t){ document.getElementById('gmsg').textContent = t; }
+function setMode(m){ mode = m; document.getElementById('tD').className = 'chip' + (m === 'daftar' ? ' on' : ''); document.getElementById('tM').className = 'chip' + (m === 'masuk' ? ' on' : ''); document.getElementById('gb').textContent = m === 'daftar' ? 'Daftar' : 'Masuk'; gmsg(''); }
+function enter(u){
+  USER = u; document.getElementById('gate').style.display = 'none'; document.getElementById('app').style.display = 'block'; document.body.style.overflow = '';
+  document.getElementById('bar').innerHTML = ''; var sp = document.createElement('button'); sp.textContent = 'Keluar'; sp.onclick = doLogout; document.getElementById('bar').appendChild(sp);
+  document.getElementById('pfUser').textContent = u; document.getElementById('pfAvatar').textContent = u.charAt(0).toUpperCase();
+  var meta = getMeta(); if(!meta[u]) { meta[u] = { joined: Date.now() }; setMeta(meta); }
+  var j = new Date(meta[u].joined);
+  document.getElementById('pfJoin').textContent = 'Member sejak ' + new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(j);
+  daftarKeAkunGlobal(u); pasangAkunList();
+}
+function doLogout(){ lsSet('wb_session',''); USER = null; document.getElementById('app').style.display = 'none'; showGate(); }
+function showGate(){ document.getElementById('gate').style.display = 'grid'; document.getElementById('gp').value = ''; gmsg(''); }
+async function submitGate(){
+  var u = document.getElementById('gu').value.trim().toLowerCase(), p = document.getElementById('gp').value;
+  if(!/^[a-z0-9_]{3,20}$/.test(u)) return gmsg('Username 3-20 karakter: huruf, angka, atau garis bawah.');
+  if(p.length < 6) return gmsg('Sandi minimal 6 karakter.');
+  var users = getUsers(), h;
+  try{ h = await hash(u, p); }catch(e){ return gmsg('Browser tidak mendukung pendaftaran.'); }
+  if(mode === 'daftar'){ if(users[u]) return gmsg('Username sudah dipakai. Pakai yang lain atau pilih Masuk.'); users[u] = h; memUsers = users; lsSet('wb_users', JSON.stringify(users)); var meta = getMeta(); meta[u] = { joined: Date.now() }; setMeta(meta); }
+  else if(!users[u] || users[u] !== h){ return gmsg('Username atau sandi salah.'); }
+  lsSet('wb_session', u); enter(u);
+}
+document.getElementById('tD').onclick = function(){ setMode('daftar'); };
+document.getElementById('tM').onclick = function(){ setMode('masuk'); };
+document.getElementById('gb').onclick = submitGate;
+['gu','gp'].forEach(function(id){ document.getElementById(id).addEventListener('keydown', function(e){ if(e.key === 'Enter') submitGate(); }); });
+
+/* Profil: edit profil, ganti sandi */
+document.getElementById('btnLogout').onclick = doLogout;
+function tutupForm(){ document.getElementById('pfForm').style.display = 'none'; document.getElementById('pfForm').innerHTML = ''; }
+document.getElementById('btnEditProfil').onclick = function(){
+  var f = document.getElementById('pfForm');
+  f.style.display = 'block';
+  f.innerHTML = '<p class="hint">Ganti username (sandi tetap sama).</p><input class="fld" id="fUser" placeholder="Username baru" value="'+USER+'"><p id="fMsg" class="gmsg"></p><button class="btn" id="fSimpan">Simpan</button>';
+  document.getElementById('fSimpan').onclick = function(){
+    var nu = document.getElementById('fUser').value.trim().toLowerCase();
+    if(!/^[a-z0-9_]{3,20}$/.test(nu)) return document.getElementById('fMsg').textContent = 'Username 3-20 karakter: huruf, angka, garis bawah.';
+    var users = getUsers();
+    if(nu !== USER && users[nu]) return document.getElementById('fMsg').textContent = 'Username sudah dipakai.';
+    if(nu !== USER){ users[nu] = users[USER]; delete users[USER]; lsSet('wb_users', JSON.stringify(users)); lsSet('wb_session', nu); var meta = getMeta(); meta[nu] = meta[USER]; delete meta[USER]; setMeta(meta); }
+    enter(nu); tutupForm();
+  };
+};
+document.getElementById('btnGantiSandi').onclick = function(){
+  var f = document.getElementById('pfForm');
+  f.style.display = 'block';
+  f.innerHTML = '<input class="fld" id="fP1" type="password" placeholder="Sandi baru (min 6 karakter)"><p id="fMsg2" class="gmsg"></p><button class="btn" id="fSimpan2">Simpan</button>';
+  document.getElementById('fSimpan2').onclick = async function(){
+    var np = document.getElementById('fP1').value;
+    if(np.length < 6) return document.getElementById('fMsg2').textContent = 'Sandi minimal 6 karakter.';
+    var users = getUsers(); users[USER] = await hash(USER, np); lsSet('wb_users', JSON.stringify(users));
+    document.getElementById('fMsg2').textContent = 'Sandi diperbarui.'; setTimeout(tutupForm, 900);
+  };
+};
+
+var sesi = lsGet('wb_session');
+if(sesi && getUsers()[sesi]){ enter(sesi); } else { showGate(); }
+</script>
+</body>
+</html>
